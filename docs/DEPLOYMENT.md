@@ -27,7 +27,7 @@ Owning the database gives the role the right to create tables. The app creates t
 ### 2. Get the code and build
 
 ```bash
-git clone https://github.com/pallavisoam-nm/nm-boq-generator.git boq-generator
+git clone https://github.com/northmatter-ai/nm-boq-generator.git boq-generator
 cd boq-generator
 pnpm install --frozen-lockfile --prod=false     # the build needs the dev dependencies
 pnpm build
