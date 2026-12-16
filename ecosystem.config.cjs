@@ -4,6 +4,7 @@ module.exports = {
     script: 'server/index.ts',
     interpreter: 'node',
     interpreter_args: '--env-file-if-exists=.env',
-    env: { NODE_ENV: 'production', PORT: 3791 },
+    // PORT and the rest come from .env; a value set here would override it.
+    env: { NODE_ENV: 'production' },
   }],
 };
