@@ -20,17 +20,9 @@ pnpm dev            # API on :3791, app on http://localhost:5181
 
 On the Drawings page, **Try the sample house** downloads `samples/sample-house.dxf` (a 2BHK ground floor) to upload. `pnpm sample` regenerates it.
 
-Production: `pnpm build && pm2 start ecosystem.config.cjs` (one process serves the app and `/api` on :3791).
+## Deploy
 
-| Env | | |
-|---|---|---|
-| `DATABASE_URL` | required | `postgresql://user:pass@host:5432/boq`. The role needs to create tables in its schema on first start (migrations run on boot, under an advisory lock, so several instances can share one database) |
-| `PORT` | 3791 | |
-| `HOST` | 127.0.0.1 | Keep behind nginx; `0.0.0.0` to listen on every interface |
-| `PG_POOL_MAX` | 10 | Connections per process |
-| `ODA_CONVERTER` | unset | ODA File Converter for DWG instead of LibreDWG |
-
-Back up with `pg_dump`. Drawings are stored in the database (`sheets.data`, JSONB, ~0.5 MB for a large tower plan).
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): database, environment variables, pm2, nginx, updates, backups and troubleshooting. `DATABASE_URL` is the only required variable. The app has no login, so restrict access in nginx.
 
 ## Stack
 
