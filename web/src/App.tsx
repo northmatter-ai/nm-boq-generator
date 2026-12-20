@@ -22,20 +22,29 @@ function ProjectLayout() {
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Projects />} />
-      <Route path="/new" element={<NewProject />} />
-      <Route path="/rates" element={<Rates />} />
-      <Route path="/rates/:libId" element={<LibraryView />} />
-      <Route path="/projects/:id" element={<ProjectLayout />}>
-        <Route index element={<Navigate to="drawings" replace />} />
-        <Route path="drawings" element={<Drawings />} />
-        <Route path="drawings/:sheetId/area" element={<Area />} />
-        <Route path="review" element={<Review />} />
-        <Route path="boq" element={<Boq />} />
-        <Route path="setup" element={<Setup />} />
-      </Route>
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <>
+      <div className="app-main">
+        <Routes>
+          <Route path="/" element={<Projects />} />
+          <Route path="/new" element={<NewProject />} />
+          <Route path="/rates" element={<Rates />} />
+          <Route path="/rates/:libId" element={<LibraryView />} />
+          <Route path="/projects/:id" element={<ProjectLayout />}>
+            <Route index element={<Navigate to="drawings" replace />} />
+            <Route path="drawings" element={<Drawings />} />
+            <Route path="drawings/:sheetId/area" element={<Area />} />
+            <Route path="review" element={<Review />} />
+            <Route path="boq" element={<Boq />} />
+            <Route path="setup" element={<Setup />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </div>
+      <footer className="app-footer">
+        Powered by{' '}
+        <a href="https://www.northmatter.ai/community" target="_blank" rel="noopener noreferrer">NorthMatter Community</a>
+        {' '}— Open tools for a connected Real Estate ecosystem.
+      </footer>
+    </>
   );
 }
